@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google - Microsoft Internet Explorer</title>
+<link rel="icon" href="/static/google_favicon_2005.ico">
+<link rel="stylesheet" href="/static/shell.css">
+</head>
+<body class="skin-ie6">
+
+<!-- ==================== WINDOWS ME CLASSIC DESKTOP ==================== -->
+<div id="me-desktop">
+  <!-- Classic Windows Me Desktop Icons -->
+  <div class="desktop-icons">
+    <div class="desktop-icon" ondblclick="RetroShell.openSystemDialog()" onclick="RetroShell.selectDesktopIcon(this)">
+      <div class="d-ico ico-computer"></div>
+      <span>My Computer</span>
+    </div>
+    <div class="desktop-icon" ondblclick="RetroShell.restoreBrowser(); RetroShell.toggleSidebar('favorites');" onclick="RetroShell.selectDesktopIcon(this)">
+      <div class="d-ico ico-mydocs"></div>
+      <span>My Documents</span>
+    </div>
+    <div class="desktop-icon" ondblclick="RetroShell.restoreBrowser()" onclick="RetroShell.selectDesktopIcon(this)">
+      <div class="d-ico ico-ie"></div>
+      <span>Internet Explorer</span>
+    </div>
+    <div class="desktop-icon" ondblclick="RetroShell.restoreBrowser(); RetroShell.goHome();" onclick="RetroShell.selectDesktopIcon(this)">
+      <div class="d-ico ico-google"></div>
+      <span>Google (2005)</span>
+    </div>
+    <div class="desktop-icon" ondblclick="RetroShell.restoreBrowser(); RetroShell.openDirectory();" onclick="RetroShell.selectDesktopIcon(this)">
+      <div class="d-ico ico-folder"></div>
+      <span>2005 Web Directory</span>
+    </div>
+    <div class="desktop-icon" ondblclick="RetroShell.openTimeMachine()" onclick="RetroShell.selectDesktopIcon(this)">
+      <div class="d-ico ico-clock"></div>
+      <span>2005 Calendar</span>
+    </div>
+    <div class="desktop-icon" ondblclick="RetroShell.openSystemDialog()" onclick="RetroShell.selectDesktopIcon(this)">
+      <div class="d-ico ico-recycle"></div>
+      <span>Recycle Bin</span>
+    </div>
+  </div>
+
+  <!-- ==================== BROWSER WINDOW (WINDOWS ME CLASSIC) ==================== -->
+  <div id="browser-window" class="me-window maximized">
+    <!-- Classic Windows Me Horizontal Gradient Title Bar -->
+    <div class="me-titlebar" id="browser-titlebar">
+      <div class="title-left">
+        <span class="title-icon" id="win-favicon"></span>
+        <span class="title-text" id="win-title">Google - Microsoft Internet Explorer</span>
+      </div>
+      <div class="title-controls">
+        <button class="win-btn btn-min" title="Minimize" onclick="RetroShell.minimizeBrowser()">_</button>
+        <button class="win-btn btn-max" title="Restore / Maximize" onclick="RetroShell.toggleMaximize()">&#9633;</button>
+        <button class="win-btn btn-close" title="Close" onclick="RetroShell.minimizeBrowser()">&#10005;</button>
+      </div>
+    </div>
+
+    <!-- Menu Bar + Right Square Throbber -->
+    <div class="ie-menubar">
+      <div class="rebar-grip"></div>
+      <div class="menu-items" id="menu-bar">
+        <div class="menu-trigger" data-menu="file"><u>F</u>ile</div>
+        <div class="menu-trigger" data-menu="edit"><u>E</u>dit</div>
+        <div class="menu-trigger" data-menu="view"><u>V</u>iew</div>
+        <div class="menu-trigger" data-menu="favorites">F<u>a</u>vorites</div>
+        <div class="menu-trigger" data-menu="tools"><u>T</u>ools</div>
+        <div class="menu-trigger" data-menu="help"><u>H</u>elp</div>
+      </div>
+      <div class="ie-throbber" id="ie-throbber" title="Microsoft Internet Explorer (Windows Me)">
+        <div class="throbber-flag">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Classic Dropdown Menu Popup -->
+    <div id="menu-dropdown" class="me-dropdown hidden"></div>
+
+    <!-- Standard Buttons Toolbar -->
+    <div class="ie-toolbar" id="std-toolbar">
+      <div class="rebar-grip"></div>
+      <button class="tb-btn tb-back" id="btn-back" disabled onclick="RetroShell.goBack()" title="Back">
+        <span class="ico-svg ico-back"></span><span class="lbl">Back</span>
+      </button>
+      <button class="tb-btn tb-fwd" id="btn-fwd" disabled onclick="RetroShell.goForward()" title="Forward">
+        <span class="ico-svg ico-fwd"></span>
+      </button>
+      <button class="tb-btn" id="btn-stop" onclick="RetroShell.stopLoading()" title="Stop">
+        <span class="ico-svg ico-stop"></span><span class="lbl">Stop</span>
+      </button>
+      <button class="tb-btn" id="btn-refresh" onclick="RetroShell.refresh()" title="Refresh">
+        <span class="ico-svg ico-refresh"></span><span class="lbl">Refresh</span>
+      </button>
+      <button class="tb-btn" id="btn-home" onclick="RetroShell.goHome()" title="Home (Google 2005)">
+        <span class="ico-svg ico-home"></span><span class="lbl">Home</span>
+      </button>
+
+      <div class="tb-sep"></div>
+
+      <button class="tb-btn" id="btn-search" onclick="RetroShell.goHome()" title="2005 Google Search">
+        <span class="ico-svg ico-search"></span><span class="lbl">Search</span>
+      </button>
+      <button class="tb-btn" id="btn-favorites" onclick="RetroShell.toggleSidebar('favorites')" title="Favorites">
+        <span class="ico-svg ico-star"></span><span class="lbl">Favorites</span>
+      </button>
+      <button class="tb-btn" id="btn-history" onclick="RetroShell.toggleSidebar('history')" title="History">
+        <span class="ico-svg ico-history"></span><span class="lbl">History</span>
+      </button>
+
+      <div class="tb-sep"></div>
+
+      <button class="tb-btn" id="btn-newtab" onclick="RetroShell.createTab('http://www.google.com/')" title="New Tab">
+        <span class="ico-svg ico-newtab"></span><span class="lbl">New Tab</span>
+      </button>
+      <button class="tb-btn" id="btn-skin" onclick="RetroShell.toggleSkin()" title="Switch between IE Classic and Firefox 1.0 (2005)">
+        <span class="ico-svg ico-skin"></span><span class="lbl" id="skin-btn-label">Firefox 1.0</span>
+      </button>
+    </div>
+
+    <!-- Address Bar + Links Bar -->
+    <div class="ie-addressbar">
+      <div class="rebar-grip"></div>
+      <span class="addr-label">A<u>d</u>dress</span>
+      <form class="addr-form" onsubmit="RetroShell.submitAddress(event)">
+        <span class="addr-favicon" id="addr-favicon"></span>
+        <input type="text" id="address-input" value="http://www.google.com/" autocomplete="off" spellcheck="false" aria-label="Address Bar">
+      </form>
+      <button type="button" class="go-btn" onclick="RetroShell.submitAddress(event)" title="Go to address">
+        <span class="go-arrow">&#9654;</span> Go
+      </button>
+      <div class="tb-sep"></div>
+      <div class="rebar-grip"></div>
+      <div class="links-strip" title="2005 Quick Links">
+        <span class="links-lbl">Links</span>
+        <a href="#" onclick="RetroShell.navigate('http://www.google.com/');return false;">Google</a>
+        <a href="#" onclick="RetroShell.navigate('http://www.yahoo.com/');return false;">Yahoo!</a>
+        <a href="#" onclick="RetroShell.navigate('http://news.bbc.co.uk/');return false;">BBC</a>
+        <a href="#" onclick="RetroShell.navigate('http://en.wikipedia.org/wiki/Main_Page');return false;">Wikipedia</a>
+        <a href="#" onclick="RetroShell.navigate('http://slashdot.org/');return false;">Slashdot</a>
+        <a href="#" onclick="RetroShell.navigate('http://www.youtube.com/');return false;">YouTube '05</a>
+        <a href="#" onclick="RetroShell.navigate('http://www.ign.com/');return false;">IGN</a>
+        <a href="#" onclick="RetroShell.openDirectory();return false;"><b>Directory</b></a>
+      </div>
+    </div>
+
+    <!-- Authentic 2005 Google Toolbar (Windows Me Classic Flat Style) -->
+    <div class="google-toolbar" id="google-toolbar">
+      <div class="rebar-grip"></div>
+      <span class="gt-logo" onclick="RetroShell.goHome()" title="Google Toolbar (2005)">
+        <span style="color:#1849c6">G</span><span style="color:#d62d20">o</span><span style="color:#d49e00">o</span><span style="color:#1849c6">g</span><span style="color:#008744">l</span><span style="color:#d62d20">e</span>
+      </span>
+      <form class="gt-form" onsubmit="RetroShell.submitToolbarSearch(event)">
+        <input type="text" id="gt-input" placeholder="Search 2005 Web..." autocomplete="off">
+        <button type="submit" class="gt-btn">Search Web</button>
+      </form>
+      <div class="tb-sep"></div>
+      <div class="gt-pagerank" id="gt-pagerank" title="Google PageRank™ (2005)">
+        <span>PageRank</span>
+        <div class="pr-track"><div class="pr-fill" id="pr-fill" style="width:100%;"></div></div>
+        <span id="pr-num" class="pr-num">10/10</span>
+      </div>
+      <div class="tb-sep"></div>
+      <button class="gt-btn" onclick="RetroShell.openCachedPicker()" title="View other 2005 Wayback snapshots of this page">Cached</button>
+      <button class="gt-btn" id="gt-popup-btn" onclick="RetroShell.togglePopupBlocker()" title="Google Toolbar Pop-up Blocker">
+        <span class="gt-dot"></span><span id="popup-count">0 blocked</span>
+      </button>
+      <div class="gt-spacer"></div>
+      <button class="gt-date-pill" id="gt-date-btn" onclick="RetroShell.openTimeMachine()" title="Change simulated 2005 date or Wayback settings">
+        <span id="gt-date-label">Jun 15, 2005</span>
+        <span id="gt-lock-badge" class="lock-badge">2005 Lock</span>
+      </button>
+    </div>
+
+    <!-- Tab Bar (shown in Firefox 1.0 skin or when 2+ tabs open) -->
+    <div class="tab-bar hidden" id="tab-bar">
+      <div class="tabs-list" id="tabs-list"></div>
+      <button class="tab-add-btn" onclick="RetroShell.createTab('http://www.google.com/')" title="New Tab">+</button>
+    </div>
+
+    <!-- Classic Yellow Information Bar (when a popup is blocked) -->
+    <div class="ie-infobar hidden" id="ie-infobar">
+      <span class="info-shield">!</span>
+      <span id="ie-infobar-text">Pop-up blocked. Click here to open this pop-up...</span>
+      <button class="info-allow-btn" id="ie-infobar-action" onclick="RetroShell.allowLastPopup()">Open in New Tab</button>
+      <button class="info-close" onclick="RetroShell.hideInfoBar()">&#10005;</button>
+    </div>
+
+    <!-- Main Browser Workspace: Optional Explorer Sidebar + Sunken Viewport -->
+    <div class="browser-body">
+      <aside class="explorer-sidebar hidden" id="explorer-sidebar">
+        <div class="sidebar-hdr">
+          <span id="sidebar-title">Favorites</span>
+          <button class="sidebar-close" onclick="RetroShell.closeSidebar()">&#10005;</button>
+        </div>
+        <div class="sidebar-actions" id="sidebar-actions"></div>
+        <div class="sidebar-content" id="sidebar-content"></div>
+      </aside>
+
+      <div class="viewport-wrap" id="viewport-wrap">
+        <div id="tab-frames"></div>
+        <!-- Optional 56k Dial-Up Loading Banner -->
+        <div class="dialup-banner hidden" id="dialup-banner">
+          <div class="dialup-box">
+            <div class="dialup-title">Dial-Up Networking — 50,666 bps</div>
+            <div class="dialup-msg" id="dialup-msg">Contacting web server...</div>
+            <div class="me-progress-bar"><div class="me-progress-chunks" id="dialup-progress"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Classic Windows Me IE Status Bar -->
+    <div class="ie-statusbar">
+      <div class="sb-pane sb-left">
+        <span class="sb-icon" id="sb-icon"></span>
+        <span id="sb-text">Done</span>
+      </div>
+      <div class="sb-pane sb-progress-cell">
+        <div class="ie-progress-track hidden" id="ie-progress-track">
+          <div class="ie-progress-bar" id="ie-progress-bar"></div>
+        </div>
+      </div>
+      <div class="sb-pane sb-snap-cell" id="sb-snap-cell" onclick="RetroShell.openCachedPicker()" title="Click to browse other 2005 Wayback snapshots of this page">
+        <span id="sb-snap-label">Snapshot: Jun 15, 2005</span>
+      </div>
+      <div class="sb-pane sb-zone-cell">
+        <span class="zone-globe"></span>
+        <span>Internet</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING MODAL: 2005 TIME MACHINE ==================== -->
+  <div id="modal-timemachine" class="me-dialog hidden">
+    <div class="me-titlebar dialog-bar">
+      <div class="title-left"><span class="title-text">2005 Time Machine &amp; Internet Properties</span></div>
+      <div class="title-controls">
+        <button class="win-btn btn-close" onclick="RetroShell.closeDialogs()">&#10005;</button>
+      </div>
+    </div>
+    <div class="dialog-body">
+      <fieldset class="me-fieldset">
+        <legend>Simulated 2005 Date</legend>
+        <div class="form-row">
+          <label for="tm-date-input">Browse the Web as of:</label>
+          <input type="date" id="tm-date-input" min="2005-01-01" max="2005-12-31" value="2005-06-15">
+        </div>
+        <div class="preset-label">Iconic 2005 Dates:</div>
+        <div class="preset-list" id="tm-preset-list"></div>
+      </fieldset>
+
+      <fieldset class="me-fieldset">
+        <legend>Temporal Accuracy</legend>
+        <label class="chk-row">
+          <input type="checkbox" id="tm-strict-chk" checked>
+          <span><b>Strict 2005 Temporal Lock</b> — Block websites invented after 2005 (shows classic IE "Cannot find server" page)</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="me-fieldset">
+        <legend>2005 Experience Options</legend>
+        <div class="form-row">
+          <label>Connection:</label>
+          <label class="rad-lbl"><input type="radio" name="conn-speed" value="broadband" checked> Broadband DSL (Fast)</label>
+          <label class="rad-lbl"><input type="radio" name="conn-speed" value="dialup"> 56k Dial-Up Modem</label>
+        </div>
+        <label class="chk-row">
+          <input type="checkbox" id="tm-crt-chk">
+          <span>Enable subtle 2005 CRT Monitor scanlines</span>
+        </label>
+        <label class="chk-row">
+          <input type="checkbox" id="tm-sound-chk">
+          <span>Enable classic Windows navigation click &amp; 56k sounds</span>
+        </label>
+      </fieldset>
+
+      <div class="dialog-footer">
+        <button class="me-btn primary" onclick="RetroShell.applyTimeMachine()">OK</button>
+        <button class="me-btn" onclick="RetroShell.closeDialogs()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING MODAL: NOTEPAD VIEW SOURCE ==================== -->
+  <div id="modal-notepad" class="me-dialog notepad-dialog hidden">
+    <div class="me-titlebar dialog-bar">
+      <div class="title-left"><span class="title-text" id="notepad-title">source[1].htm - Notepad</span></div>
+      <div class="title-controls">
+        <button class="win-btn btn-close" onclick="RetroShell.closeDialogs()">&#10005;</button>
+      </div>
+    </div>
+    <div class="notepad-menu"><u>F</u>ile &nbsp; <u>E</u>dit &nbsp; <u>S</u>earch &nbsp; <u>H</u>elp</div>
+    <textarea id="notepad-content" readonly spellcheck="false"></textarea>
+  </div>
+
+  <!-- ==================== FLOATING MODAL: SYSTEM PROPERTIES (WINDOWS ME) ==================== -->
+  <div id="modal-system" class="me-dialog hidden">
+    <div class="me-titlebar dialog-bar">
+      <div class="title-left"><span class="title-text">System Properties</span></div>
+      <div class="title-controls">
+        <button class="win-btn btn-close" onclick="RetroShell.closeDialogs()">&#10005;</button>
+      </div>
+    </div>
+    <div class="dialog-body">
+      <div class="sys-grid">
+        <div class="sys-badge">
+          <div class="me-flag-big"><span></span><span></span><span></span><span></span></div>
+          <div class="me-wordmark">Microsoft<br><b>Windows</b><span class="me-italic">Me</span></div>
+          <div class="me-ver">Millennium Edition</div>
+        </div>
+        <div class="sys-info">
+          <b>System:</b><br>
+          Microsoft Windows Me<br>
+          4.90.3000<br><br>
+          <b>Registered to:</b><br>
+          Retro User (2005)<br><br>
+          <b>Computer:</b><br>
+          GenuineIntel Pentium(R) III / 4<br>
+          256.0 MB RAM<br>
+          Wayback 2005 Time Bridge<br><br>
+          <b>Local Archive Cache:</b><br>
+          <span id="sys-cache-stats">Loading stats...</span>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button class="me-btn" onclick="RetroShell.clearCache()">Clear Cache</button>
+        <button class="me-btn primary" onclick="RetroShell.closeDialogs()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CLASSIC WINDOWS ME START MENU ==================== -->
+  <div id="me-startmenu" class="hidden">
+    <div class="sm-banner">
+      <div class="sm-banner-text"><b>Windows</b><span>Me</span></div>
+    </div>
+    <div class="sm-list">
+      <div class="sm-item" onclick="RetroShell.closeStartMenu();RetroShell.restoreBrowser();">
+        <span class="sm-ico ico-ie"></span>
+        <span><u>I</u>nternet Explorer</span>
+      </div>
+      <div class="sm-item" onclick="RetroShell.closeStartMenu();RetroShell.restoreBrowser();RetroShell.goHome();">
+        <span class="sm-ico ico-google"></span>
+        <span><u>G</u>oogle Search (2005)</span>
+      </div>
+      <div class="sm-item" onclick="RetroShell.closeStartMenu();RetroShell.restoreBrowser();RetroShell.openDirectory();">
+        <span class="sm-ico ico-folder"></span>
+        <span>2005 Web <u>D</u>irectory</span>
+      </div>
+      <div class="sm-sep"></div>
+      <div class="sm-item" onclick="RetroShell.closeStartMenu();RetroShell.restoreBrowser();RetroShell.toggleSidebar('favorites');">
+        <span class="sm-ico ico-star-sm"></span>
+        <span>F<u>a</u>vorites</span>
+      </div>
+      <div class="sm-item" onclick="RetroShell.closeStartMenu();RetroShell.restoreBrowser();RetroShell.toggleSidebar('history');">
+        <span class="sm-ico ico-clock"></span>
+        <span><u>H</u>istory</span>
+      </div>
+      <div class="sm-item" onclick="RetroShell.closeStartMenu();RetroShell.restoreBrowser();RetroShell.toggleSkin();">
+        <span class="sm-ico ico-firefox"></span>
+        <span>Switch IE / Firefox 1.0</span>
+      </div>
+      <div class="sm-item" onclick="RetroShell.closeStartMenu();RetroShell.viewSource();">
+        <span class="sm-ico ico-notepad"></span>
+        <span><u>N</u>otepad (View Source)</span>
+      </div>
+      <div class="sm-sep"></div>
+      <div class="sm-item" onclick="RetroShell.closeStartMenu();RetroShell.openTimeMachine();">
+        <span class="sm-ico ico-clock"></span>
+        <span>2005 <u>T</u>ime Machine...</span>
+      </div>
+      <div class="sm-item" onclick="RetroShell.closeStartMenu();RetroShell.toggleCRT();">
+        <span class="sm-ico ico-computer"></span>
+        <span>Toggle <u>C</u>RT Monitor</span>
+      </div>
+      <div class="sm-item" onclick="RetroShell.closeStartMenu();RetroShell.openSystemDialog();">
+        <span class="sm-ico ico-computer"></span>
+        <span><u>S</u>ystem Properties...</span>
+      </div>
+      <div class="sm-sep"></div>
+      <div class="sm-item" onclick="RetroShell.closeStartMenu();RetroShell.minimizeBrowser();">
+        <span class="sm-ico ico-mydocs"></span>
+        <span>Sh<u>o</u>w Desktop</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CLASSIC WINDOWS ME TASKBAR ==================== -->
+<div id="me-taskbar">
+  <button id="me-start-btn" onclick="RetroShell.toggleStartMenu(event)">
+    <span class="me-start-flag"><span></span><span></span><span></span><span></span></span>
+    <span class="me-start-text">Start</span>
+  </button>
+
+  <div class="tb-divider"></div>
+  <div class="tb-handle"></div>
+
+  <div class="tb-quicklaunch">
+    <button class="ql-btn" title="Show Desktop" onclick="RetroShell.minimizeBrowser()"><span class="ql-ico ql-desk"></span></button>
+    <button class="ql-btn" title="Launch Internet Explorer Browser" onclick="RetroShell.restoreBrowser()"><span class="ql-ico ql-ie"></span></button>
+    <button class="ql-btn" title="Google 2005 Home" onclick="RetroShell.restoreBrowser();RetroShell.goHome();"><span class="ql-ico ql-google"></span></button>
+  </div>
+
+  <div class="tb-divider"></div>
+  <div class="tb-handle"></div>
+
+  <div class="tb-tasks">
+    <button class="task-btn active" id="task-browser-btn" onclick="RetroShell.toggleTaskWindow()">
+      <span class="task-ico"></span>
+      <span id="task-browser-title">Google - Microsoft Internet Explorer</span>
+    </button>
+  </div>
+
+  <div class="me-systray">
+    <span class="tray-net" id="tray-net" title="Connected — Wayback 2005 Bridge" onclick="RetroShell.openTimeMachine()"></span>
+    <span class="tray-sound" id="tray-sound" title="Toggle Classic Click &amp; 56k Sounds" onclick="RetroShell.toggleSound()">&#128264;</span>
+    <span class="tray-clock" id="tray-clock" title="Wednesday, June 15, 2005" onclick="RetroShell.openTimeMachine()">2:33 PM</span>
+  </div>
+</div>
+
+<!-- Optional CRT Scanline Overlay -->
+<div id="crt-overlay" class="hidden"></div>
+
+<script src="/static/shell.js"></script>
+</body>
+</html>
